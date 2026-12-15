@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffe8f0">
+  <title>Xin lỗi em ❤️</title>
+  <style>
+    :root {
+      --pink: #ff88ad;
+      --deep-pink: #ed4f86;
+      --pale-pink: #fff0f5;
+      --cream: #fffafc;
+      --ink: #8a3d5c;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255,255,255,.9), transparent 24%),
+        radial-gradient(circle at 85% 80%, rgba(255,194,216,.8), transparent 30%),
+        linear-gradient(135deg, #ffe7ef, #fff8fb 55%, #ffd9e7);
+    }
+
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+
+    .app {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(.985);
+      transition: opacity .65s ease, transform .65s ease, visibility .65s;
+      pointer-events: none;
+    }
+
+    .scene.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    .decor {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .floating-heart, .petal, .spark {
+      position: absolute;
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+      will-change: transform, opacity;
+    }
+
+    .floating-heart { bottom: -40px; animation-name: heartUp; }
+    .petal { top: -30px; animation-name: petalDown; }
+    .spark { animation-name: sparkOut; }
+
+    @keyframes heartUp {
+      to { transform: translateY(-105dvh) rotate(360deg); opacity: 0; }
+    }
+    @keyframes petalDown {
+      to { transform: translateY(110dvh) rotate(540deg); opacity: .15; }
+    }
+    @keyframes sparkOut {
+      to { transform: translate(var(--sx), var(--sy)) rotate(220deg) scale(.2); opacity: 0; }
+    }
+
+    /* Scene 1: apology windows */
+    #windowsScene {
+      background: linear-gradient(160deg, #ffdce8, #fff7fa);
+    }
+
+    .window-stack {
+      position: relative;
+      width: min(92vw, 760px);
+      height: min(78dvh, 620px);
+    }
+
+    .apology-window {
+      position: absolute;
+      width: min(58vw, 290px);
+      min-height: 104px;
+      padding: 28px 14px 14px;
+      border: 1px solid #ffd1e0;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .96);
+      box-shadow: 0 14px 35px rgba(211, 91, 137, .22);
+      text-align: center;
+      font-weight: 800;
+      opacity: 0;
+      transform: scale(.2) translateY(30px);
+    }
+
+    .apology-window.show {
+      animation: windowPop .75s cubic-bezier(.2,.9,.3,1.2) forwards,
+                 windowFloat 3s ease-in-out 1s infinite alternate;
+    }
+
+    .apology-window::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 20px;
+      border-radius: 12px 12px 0 0;
+      background: linear-gradient(90deg, #ff86aa, #ffc1d3);
+    }
+
+    .apology-window::after {
+      content: "•••";
+      position: absolute;
+      top: 1px;
+      left: 8px;
+      color: white;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    @keyframes windowPop {
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes windowFloat {
+      to { transform: translateY(-8px) rotate(.7deg); }
+    }
+
+    /* Scene 2: dinosaur and door */
+    #dinoScene {
+      background:
+        linear-gradient(#f8f8f6 0 68%, #e6e6e2 68%);
+    }
+
+    #dinoScene::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 22%;
+      height: 2px;
+      background: repeating-linear-gradient(90deg, #535353 0 18px, transparent 18px 28px);
+      opacity: .75;
+    }
+
+    .door-stage {
+      position: relative;
+      width: min(92vw, 620px);
+      height: min(72dvh, 520px);
+    }
+
+    .door {
+      position: absolute;
+      left: 50%;
+      bottom: 8%;
+      width: clamp(150px, 34vw, 240px);
+      height: clamp(230px, 54dvh, 390px);
+      transform: translateX(-50%);
+      border: 10px solid #f8aac3;
+      border-bottom: 0;
+      border-radius: 120px 120px 8px 8px;
+      background: #fff7fa;
+      box-shadow: 0 16px 35px rgba(204, 93, 133, .18);
+      overflow: hidden;
+    }
+
+    .door::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      right: 16px;
+      top: 58%;
+      border-radius: 50%;
+      background: #f06496;
+      box-shadow: 0 3px 8px #bc4e73;
+    }
+
+    .door-panel {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #ffc7d8 49.5%, #f5a7c0 49.5%, #f5a7c0 50.5%, #ffbed1 50.5%);
+      transform-origin: left center;
+      transition: transform 1.25s ease-in-out;
+    }
+
+    .door.open .door-panel { transform: perspective(500px) rotateY(-82deg); }
+
+    .dinosaur {
+      position: absolute;
+      z-index: 4;
+      left: -25%;
+      bottom: 9%;
+      width: clamp(82px, 18vw, 132px);
+      height: clamp(82px, 18vw, 132px);
+      filter: drop-shadow(5px 5px 0 rgba(0,0,0,.08));
+      image-rendering: pixelated;
+      transition: left 2.4s cubic-bezier(.35,.05,.25,1);
+    }
+
+    .dinosaur svg { width: 100%; height: 100%; overflow: visible; }
+    .dinosaur.running { left: calc(50% - clamp(41px, 9vw, 66px)); }
+    .dinosaur.running .dino-leg-a { animation: dinoLegA .22s steps(2,end) infinite; transform-origin: 22px 42px; }
+    .dinosaur.running .dino-leg-b { animation: dinoLegB .22s steps(2,end) infinite; transform-origin: 32px 42px; }
+    .dinosaur.running .dino-body { animation: dinoBob .22s steps(2,end) infinite; }
+    .dinosaur.entering { animation: dinoEnter .8s ease-in forwards; }
+
+    @keyframes dinoEnter {
+      to { left: 50%; bottom: 22%; transform: scale(.35); opacity: 0; }
+    }
+
+    @keyframes dinoJump {
+      0% { bottom: 9%; }
+      50% { bottom: 28%; }
+      100% { bottom: 9%; }
+    }
+
+    @keyframes dinoLegA {
+      0%,100% { transform: translateY(0) rotate(0); }
+      50% { transform: translate(-2px,-3px) rotate(10deg); }
+    }
+    @keyframes dinoLegB {
+      0%,100% { transform: translateY(0) rotate(0); }
+      50% { transform: translate(3px,1px) rotate(-12deg); }
+    }
+    @keyframes dinoBob {
+      50% { transform: translateY(-3px); }
+    }
+
+    .cactus {
+      position: absolute;
+      z-index: 3;
+      left: 26%;
+      bottom: 18%;
+      width: 34px;
+      height: 58px;
+      animation: cactusJumpHint 1.8s steps(2,end) infinite;
+      opacity: 0;
+    }
+
+    .cactus.show { opacity: 1; }
+    .cactus::before {
+      content: "";
+      position: absolute;
+      left: 13px;
+      bottom: 0;
+      width: 10px;
+      height: 48px;
+      background: #535353;
+      box-shadow:
+        -8px 25px 0 -2px #535353,
+        -14px 18px 0 -2px #535353,
+        8px 18px 0 -2px #535353,
+        14px 11px 0 -2px #535353;
+    }
+
+    .big-heart {
+      position: absolute;
+      z-index: 7;
+      left: 50%;
+      top: 50%;
+      width: clamp(110px, 28vw, 190px);
+      height: clamp(110px, 28vw, 190px);
+      display: grid;
+      place-items: center;
+      transform: translate(-50%, -50%) scale(0);
+      font-size: clamp(90px, 24vw, 170px);
+      filter: drop-shadow(0 16px 18px rgba(218, 76, 121, .22));
+      opacity: 0;
+      transition: .7s cubic-bezier(.2,.9,.3,1.25);
+    }
+
+    .big-heart.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+      animation: heartbeat 1.15s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      45% { transform: translate(-50%, -50%) scale(1.12); }
+    }
+
+    /* Scene 3: heart orbit */
+    #heartScene {
+      background:
+        radial-gradient(circle at 50% 38%, rgba(92, 28, 126, .38), transparent 18%),
+        radial-gradient(circle at 50% 60%, rgba(33, 10, 62, .5), transparent 34%),
+        #090510;
+      isolation: isolate;
+    }
+
+    #heartScene::before {
+      content: "";
+      position: absolute;
+      width: min(72vw, 470px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, .9) 0 12%, rgba(255, 145, 180, .18) 43%, transparent 70%);
+      filter: blur(4px);
+      animation: auraPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes auraPulse {
+      50% { transform: scale(1.08); opacity: .72; }
+    }
+
+    .orbit-wrap {
+      position: relative;
+      width: min(96vw, 700px);
+      height: min(96dvh, 700px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #particleHeart {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 4;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .love-orbit {
+      position: absolute;
+      z-index: 6;
+      left: 50%;
+      top: 39%;
+      width: min(92vw, 520px);
+      height: min(92vw, 520px);
+      max-height: 68dvh;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .love-word {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      color: #f8dfff;
+      font-size: clamp(10px, 2.2vw, 14px);
+      font-weight: 800;
+      white-space: nowrap;
+      letter-spacing: .04em;
+      text-shadow: 0 0 7px #d889ff, 0 0 16px #7f4da8;
+      transition: transform .8s cubic-bezier(.2,.8,.2,1), opacity .55s;
+    }
+
+    .love-orbit.converge {
+      animation-play-state: paused;
+    }
+
+    .love-orbit.converge .love-word {
+      transform: translate(-50%, -50%) scale(.12);
+      opacity: 0;
+    }
+
+    @keyframes loveOrbitSpin {
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    .orbit, .heart-button { display: none; }
+
+    .particle-caption {
+      position: absolute;
+      z-index: 8;
+      left: 50%;
+      bottom: 1.5%;
+      width: 92%;
+      transform: translateX(-50%);
+      text-align: center;
+      color: #f6dca1;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(13px, 3vw, 20px);
+      letter-spacing: .02em;
+      text-shadow: 0 0 12px rgba(255, 205, 112, .7);
+      min-height: 1.5em;
+    }
+
+    .particle-hint {
+      position: absolute;
+      z-index: 8;
+      left: 50%;
+      bottom: 7.5%;
+      width: 94%;
+      transform: translateX(-50%);
+      text-align: center;
+      color: #dcb8df;
+      font-size: clamp(11px, 2.6vw, 15px);
+      text-shadow: 0 0 8px #aa65b1;
+      pointer-events: none;
+    }
+
+    .orbit {
+      position: absolute;
+      width: min(68vw, 400px);
+      height: min(68vw, 400px);
+      max-height: 68dvh;
+      border-radius: 50%;
+      animation: orbitSpin 22s linear infinite;
+    }
+
+    @keyframes orbitSpin { to { transform: rotate(360deg); } }
+
+    .orbit-word {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      min-width: 150px;
+      text-align: center;
+      font-size: clamp(11px, 2.8vw, 16px);
+      font-weight: 900;
+      color: #bc3e68;
+      letter-spacing: .02em;
+      text-shadow: 0 2px 10px rgba(255,255,255,.95);
+      opacity: .92;
+      transition: color .3s, opacity .3s, transform .3s;
+      transform:
+        rotate(var(--angle))
+        translateY(calc(min(34vw, 200px) * -1))
+        rotate(calc(var(--angle) * -1));
+    }
+
+    .heart-button {
+      position: relative;
+      z-index: 5;
+      width: clamp(128px, 31vw, 195px);
+      height: clamp(128px, 31vw, 195px);
+      border: 0;
+      background: transparent;
+      padding: 0;
+      filter: drop-shadow(0 18px 22px rgba(190, 48, 95, .28));
+      animation: heartbeatButton 1.1s ease-in-out infinite;
+    }
+
+    .heart-button svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .heart-button::after {
+      content: "";
+      position: absolute;
+      left: 28%;
+      top: 22%;
+      width: 18%;
+      height: 9%;
+      border-radius: 50%;
+      background: rgba(255,255,255,.72);
+      transform: rotate(-38deg);
+      filter: blur(1px);
+      pointer-events: none;
+    }
+
+    .heart-button.glow {
+      animation: heartGlow .75s ease-in-out infinite alternate;
+    }
+
+    @keyframes heartGlow {
+      to { filter: drop-shadow(0 0 28px rgba(255, 80, 139, .72)); }
+    }
+
+    @keyframes heartbeatButton {
+      45% { transform: scale(1.13); }
+    }
+
+    .heart-button:active { transform: scale(.92); }
+
+    .heart-hint {
+      position: absolute;
+      left: 50%;
+      bottom: 3%;
+      width: 90%;
+      transform: translateX(-50%);
+      text-align: center;
+      font-weight: 800;
+      font-size: clamp(12px, 3vw, 17px);
+    }
+
+    /* Scene 4: letter */
+    #letterScene {
+      background: rgba(255, 228, 238, .82);
+    }
+
+    .letter-card {
+      width: min(90vw, 620px);
+      height: min(82dvh, 650px);
+      overflow: auto;
+      border: 1px solid #ffd1df;
+      border-radius: 24px;
+      background: rgba(255,255,255,.96);
+      box-shadow: 0 20px 60px rgba(192, 82, 125, .22);
+      padding: clamp(18px, 4vw, 38px);
+      opacity: 0;
+      transform: scale(.78) translateY(40px);
+      transition: .8s cubic-bezier(.2,.9,.3,1.15);
+    }
+
+    .letter-card.open {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .letter-card h2 {
+      margin: 0 0 12px;
+      text-align: center;
+      color: var(--deep-pink);
+    }
+
+    .letter-card p {
+      margin: 9px 0;
+      line-height: 1.65;
+      font-size: clamp(14px, 2.7vw, 17px);
+    }
+
+    .primary-button {
+      display: block;
+      margin: 16px auto 0;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 22px;
+      background: linear-gradient(135deg, #f84f8d, #ff91b5);
+      color: white;
+      font-weight: 900;
+      box-shadow: 0 9px 22px rgba(238, 79, 135, .28);
+      transition: transform .18s, box-shadow .18s;
+    }
+
+    .primary-button:hover { transform: translateY(-2px) scale(1.02); }
+    .primary-button:active { transform: scale(.96); }
+
+    /* Scene 5: choice */
+    #choiceScene {
+      background: linear-gradient(145deg, #ffe9f1, #fff8fb);
+    }
+
+    .choice-card {
+      position: relative;
+      z-index: 4;
+      width: min(92vw, 600px);
+      text-align: center;
+      border-radius: 28px;
+      background: rgba(255,255,255,.92);
+      box-shadow: 0 18px 50px rgba(198, 92, 132, .18);
+      padding: clamp(24px, 5vw, 42px) clamp(14px, 4vw, 30px);
+    }
+
+    .choice-card h2 {
+      margin: 0 0 24px;
+      color: var(--deep-pink);
+      font-size: clamp(22px, 6vw, 34px);
+    }
+
+    .choice-buttons {
+      position: relative;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 4vw, 18px);
+    }
+
+    .yes-button, .no-button {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px clamp(15px, 4vw, 24px);
+      font-weight: 900;
+      white-space: nowrap;
+      transition: transform .16s, left .25s, top .25s;
+    }
+
+    .yes-button {
+      background: linear-gradient(135deg, #f64d8b, #ff91b4);
+      color: white;
+      box-shadow: 0 8px 20px rgba(238,79,135,.28);
+    }
+
+    .no-button {
+      position: relative;
+      z-index: 10;
+      background: #aaa;
+      color: white;
+      touch-action: manipulation;
+    }
+
+    /* Scene 6: final */
+    #finalScene {
+      background: linear-gradient(145deg, #fff0f5, #ffd9e7);
+      text-align: center;
+    }
+
+    .final-card {
+      position: relative;
+      z-index: 5;
+      width: min(92vw, 620px);
+      max-height: 88dvh;
+      overflow: hidden;
+      padding: clamp(20px, 5vw, 38px);
+    }
+
+    .final-heart {
+      display: block;
+      margin: 0 auto 12px;
+      font-size: clamp(96px, 24vw, 160px);
+      line-height: 1;
+      filter: drop-shadow(0 16px 22px rgba(223,75,125,.2));
+      animation: heartbeat 1.1s ease-in-out infinite;
+    }
+
+    .final-card h2 {
+      margin: 8px 0;
+      color: var(--deep-pink);
+      font-size: clamp(21px, 5vw, 32px);
+    }
+
+    .final-card p {
+      margin: 8px 0 18px;
+      line-height: 1.65;
+      font-size: clamp(15px, 3vw, 18px);
+    }
+
+    .messenger-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      border-radius: 999px;
+      background: #2798ff;
+      color: white;
+      padding: 14px 22px;
+      text-decoration: none;
+      font-weight: 900;
+      box-shadow: 0 10px 24px rgba(39,152,255,.28);
+    }
+
+    .messenger-button.disabled {
+      background: #9a9a9a;
+      pointer-events: none;
+    }
+
+    @media (max-height: 620px) {
+      .letter-card { height: 92dvh; padding: 14px 18px; }
+      .letter-card p { line-height: 1.45; margin: 6px 0; font-size: 13px; }
+      .choice-card { padding: 16px; }
+      .choice-card h2 { margin-bottom: 12px; }
+      .orbit-wrap { height: 84dvh; }
+      .heart-hint { bottom: 0; }
+    }
+
+    @media (max-width: 480px) {
+      .apology-window {
+        width: 68vw;
+        min-height: 86px;
+        font-size: 14px;
+      }
+      .apology-window:nth-child(1) { left: 4% !important; top: 8% !important; }
+      .apology-window:nth-child(2) { left: 28% !important; top: 22% !important; }
+      .apology-window:nth-child(3) { left: 2% !important; top: 37% !important; }
+      .apology-window:nth-child(4) { left: 24% !important; top: 52% !important; }
+      .apology-window:nth-child(5) { left: 14% !important; top: 69% !important; }
+      .door-stage { height: 68dvh; }
+      .door { height: 48dvh; }
+      .letter-card { width: 94vw; height: 88dvh; border-radius: 18px; }
+      .choice-buttons { min-height: 112px; flex-direction: column; }
+      .yes-button, .no-button { min-height: 46px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="decor" id="decor" aria-hidden="true"></div>
+  <main class="app">
+    <section class="scene active" id="windowsScene" aria-label="Lời xin lỗi">
+      <div class="window-stack" id="windowStack"></div>
+    </section>
+
+    <section class="scene" id="dinoScene" aria-label="Khủng long đến cánh cửa">
+      <div class="door-stage">
+        <div class="door" id="door"><div class="door-panel"></div></div>
+        <div class="cactus" id="cactus" aria-hidden="true"></div>
+        <div class="dinosaur" id="dinosaur" aria-hidden="true">
+          <svg viewBox="0 0 48 48" shape-rendering="crispEdges" role="img" aria-label="Khủng long pixel">
+            <g class="dino-body" fill="#3f3f3f">
+              <rect x="25" y="4" width="17" height="4"/>
+              <rect x="21" y="8" width="25" height="4"/>
+              <rect x="17" y="12" width="29" height="10"/>
+              <rect x="21" y="22" width="21" height="12"/>
+              <rect x="13" y="24" width="12" height="9"/>
+              <rect x="9" y="20" width="8" height="8"/>
+              <rect x="5" y="16" width="8" height="8"/>
+              <rect x="29" y="34" width="10" height="7"/>
+              <rect x="2" y="16" width="3" height="3" fill="#f8f8f6"/>
+              <rect x="38" y="10" width="3" height="3" fill="#f8f8f6"/>
+              <rect x="22" y="12" width="4" height="3" fill="#f8f8f6"/>
+              <rect x="18" y="20" width="4" height="3" fill="#f8f8f6"/>
+            </g>
+            <g class="dino-leg-a" fill="#3f3f3f">
+              <rect x="23" y="40" width="5" height="7"/>
+              <rect x="20" y="45" width="10" height="3"/>
+            </g>
+            <g class="dino-leg-b" fill="#3f3f3f">
+              <rect x="34" y="39" width="5" height="7"/>
+              <rect x="31" y="44" width="11" height="3"/>
+            </g>
+          </svg>
+        </div>
+        <div class="big-heart" id="bigHeart" aria-hidden="true">❤️</div>
+      </div>
+    </section>
+
+    <section class="scene" id="heartScene" aria-label="Trái tim lời xin lỗi">
+      <div class="orbit-wrap">
+        <canvas id="particleHeart" aria-label="Trái tim hạt sáng" role="button"></canvas>
+        <div class="love-orbit" id="loveOrbit" aria-hidden="true"></div>
+        <div class="particle-hint">Chạm vào trái tim để đọc điều anh muốn nói nhé ❤️</div>
+        <div class="particle-caption" id="particleCaption"></div>
+      </div>
+    </section>
+
+    <section class="scene" id="letterScene" aria-label="Thư xin lỗi">
+      <article class="letter-card" id="letterCard">
+        <h2>Em à...</h2>
+        <p>Em à, anh xin lỗi vì đã để lỡ mất một lần rồi. Anh thật sự không muốn chuyện đó lại xảy ra thêm một lần nào nữa.</p>
+        <p>Có những điều khi đã bỏ lỡ rồi thì dù muốn cũng chẳng thể quay lại như ban đầu. Anh không muốn một lần nữa phải hối tiếc vì đã không cố gắng giữ lấy em.</p>
+        <p>Anh biết lời xin lỗi không thể xóa đi những gì đã xảy ra, nhưng anh mong em cho anh thêm một cơ hội để sửa sai, để anh có thể trân trọng em nhiều hơn và không lặp lại những điều khiến em buồn.</p>
+        <p>Anh không muốn lại đánh mất cơ hội có em bên cạnh. Anh thương em, và lần này anh thật sự muốn cố gắng. ❤️</p>
+        <button class="primary-button" id="toChoice" type="button">Anh biết lỗi rồi ❤️</button>
+      </article>
+    </section>
+
+    <section class="scene" id="choiceScene" aria-label="Tha lỗi cho anh">
+      <div class="choice-card">
+        <h2>Em có chịu tha lỗi cho anh không? 🥺</h2>
+        <div class="choice-buttons" id="choiceButtons">
+          <button class="yes-button" id="yesButton" type="button">Tha lỗi cho anh ❤️</button>
+          <button class="no-button" id="noButton" type="button">Không tha đâu 😝</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene" id="finalScene" aria-label="Cảm ơn em">
+      <div class="final-card">
+        <span class="final-heart" aria-hidden="true">❤️</span>
+        <h2>YAYYY! Anh cảm ơn em nhiều lắm ❤️</h2>
+        <p>Anh cảm ơn em vì đã cho anh cơ hội.<br>Anh thương em nhiều lắm!<br>Giờ mình qua nhắn tin với anh nhé ❤️</p>
+        <a class="messenger-button disabled" id="messengerButton" href="#" role="button">Qua nhắn tin với anh 💌</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Để trống nếu chưa có link. Thay bằng Messenger/Facebook thật, ví dụ:
+    // "https://m.me/tenprofile" hoặc "https://www.facebook.com/tenprofile"
+    const FACEBOOK_LINK = "https://www.facebook.com/hieu.nghia.252421/?locale=vi_VN";
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const scenes = [...document.querySelectorAll(".scene")];
+    let noMoves = 0;
+
+    function showScene(id) {
+      scenes.forEach(scene => scene.classList.toggle("active", scene.id === id));
+    }
+
+    function createApologyWindows() {
+      const messages = [
+        "Anh xin lỗi em ❤️",
+        "Đừng giận anh nữa nhé!",
+        "Anh biết anh sai rồi...",
+        "Cho anh cơ hội sửa sai nha.",
+        "Anh thương em nhiều lắm."
+      ];
+      const stack = document.getElementById("windowStack");
+      const positions = [
+        ["8%", "8%"],
+        ["54%", "14%"],
+        ["20%", "43%"],
+        ["58%", "51%"],
+        ["38%", "72%"]
+      ];
+
+      messages.forEach((message, index) => {
+        const windowBox = document.createElement("div");
+        windowBox.className = "apology-window";
+        windowBox.textContent = message;
+        windowBox.style.left = positions[index][0];
+        windowBox.style.top = positions[index][1];
+        stack.appendChild(windowBox);
+        setTimeout(() => windowBox.classList.add("show"), 40 + index * 90);
+      });
+
+      setTimeout(runDinosaurScene, reducedMotion ? 300 : 700);
+    }
+
+    function runDinosaurScene() {
+      showScene("dinoScene");
+      const dinosaur = document.getElementById("dinosaur");
+      const door = document.getElementById("door");
+      const bigHeart = document.getElementById("bigHeart");
+      const cactus = document.getElementById("cactus");
+
+      setTimeout(() => dinosaur.classList.add("running"), 50);
+      setTimeout(() => cactus.classList.add("show"), 180);
+      setTimeout(() => {
+        dinosaur.style.animation = "dinoJump .42s steps(3,end)";
+      }, reducedMotion ? 300 : 700);
+      setTimeout(() => door.classList.add("open"), reducedMotion ? 100 : 280);
+      setTimeout(() => dinosaur.classList.add("entering"), reducedMotion ? 180 : 520);
+      setTimeout(() => door.classList.remove("open"), reducedMotion ? 260 : 720);
+      setTimeout(() => bigHeart.classList.add("show"), reducedMotion ? 300 : 780);
+      setTimeout(createHeartScene, reducedMotion ? 400 : 1250);
+    }
+
+    function createHeartScene() {
+      showScene("heartScene");
+      initParticleHeart();
+    }
+
+    let particleAnimation = null;
+    let heartParticles = [];
+    let vortexParticles = [];
+    let fallingParticles = [];
+    let particleDissolve = false;
+    let dissolveStart = 0;
+
+    function initParticleHeart() {
+      const canvas = document.getElementById("particleHeart");
+      const wrap = canvas.parentElement;
+      const rect = wrap.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      canvas.style.width = `${rect.width}px`;
+      canvas.style.height = `${rect.height}px`;
+
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const w = rect.width;
+      const h = rect.height;
+      const mobile = w < 520;
+      const count = reducedMotion ? 700 : (mobile ? 1500 : 2600);
+      const cx = w * .5;
+      const heartCy = h * (mobile ? .39 : .40);
+      const scale = Math.min(w * (mobile ? .0142 : .017), h * .043);
+      const palette = ["#ff78bc", "#dba3ff", "#fff0ff", "#f7b6ff", "#a77cff"];
+
+      heartParticles = [];
+      vortexParticles = [];
+      fallingParticles = [];
+      particleDissolve = false;
+
+      const loveOrbit = document.getElementById("loveOrbit");
+      loveOrbit.classList.remove("converge");
+      loveOrbit.innerHTML = "";
+      const loveWords = [
+        "ANH XIN LỖI",
+        "THA LỖI CHO ANH NHÉ",
+        "ANH THƯƠNG EM",
+        "ĐỪNG GIẬN ANH NỮA",
+        "CHO ANH CƠ HỘI",
+        "EM LÀ CỦA ANH",
+        "YÊU EM RẤT NHIỀU",
+        "XIN EM ĐỪNG GIẬN"
+      ];
+      const radius = mobile ? Math.min(w * .29, 150) : Math.min(w * .23, 180);
+      loveWords.forEach((text, index) => {
+        const word = document.createElement("span");
+        word.className = "love-word";
+        word.textContent = text;
+        word.dataset.angle = String(index * Math.PI * 2 / loveWords.length);
+        loveOrbit.appendChild(word);
+      });
+
+      for (let i = 0; i < count; i++) {
+        const t = Math.random() * Math.PI * 2;
+        const edgeX = 16 * Math.pow(Math.sin(t), 3);
+        const edgeY = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+        const depth = (Math.random() - .5) * 2;
+        const fill = Math.sqrt(Math.random());
+        const bx = cx + edgeX * scale * fill + depth * scale * .8;
+        const by = heartCy + edgeY * scale * fill + depth * scale * .16;
+        heartParticles.push({
+          x: bx, y: by, bx, by,
+          vx: 0, vy: 0,
+          size: .55 + Math.random() * (mobile ? 1.05 : 1.45),
+          color: palette[Math.floor(Math.random() * palette.length)],
+          phase: Math.random() * Math.PI * 2,
+          depth
+        });
+      }
+
+      for (let i = 0; i < (mobile ? 220 : 420); i++) {
+        fallingParticles.push({
+          x: cx + (Math.random() - .5) * w * .5,
+          y: heartCy + (Math.random() - .5) * h * .28,
+          speed: .12 + Math.random() * .5,
+          phase: Math.random() * Math.PI * 2,
+          size: .5 + Math.random() * 1.2
+        });
+      }
+
+      const vortexText = "LOVE   LOVE   ANH THƯƠNG EM   ♥   ";
+      for (let i = 0; i < (mobile ? 260 : 520); i++) {
+        vortexParticles.push({
+          angle: Math.random() * Math.PI * 2,
+          radius: .25 + Math.random(),
+          layer: i % 4,
+          char: vortexText[i % vortexText.length],
+          speed: .003 + Math.random() * .004
+        });
+      }
+
+      cancelAnimationFrame(particleAnimation);
+      const caption = "Anh không muốn thiếu em trong cuộc đời này ❤️";
+      const captionEl = document.getElementById("particleCaption");
+      captionEl.textContent = "";
+      let captionIndex = 0;
+      function typeCaption() {
+        if (captionIndex <= caption.length) {
+          captionEl.textContent = caption.slice(0, captionIndex++);
+          setTimeout(typeCaption, reducedMotion ? 0 : 48);
+        }
+      }
+      typeCaption();
+
+      const start = performance.now();
+      function draw(now) {
+        ctx.clearRect(0, 0, w, h);
+        const time = (now - start) * .001;
+        const beat = 1 + Math.sin(time * 2.2) * (particleDissolve ? .02 : .025);
+        const vortexCy = h * (mobile ? .69 : .68);
+
+        const loveOrbit = document.getElementById("loveOrbit");
+        const orbitWords = loveOrbit.querySelectorAll(".love-word");
+        if (!particleDissolve) {
+          const orbitWidth = loveOrbit.offsetWidth;
+          const orbitHeight = loveOrbit.offsetHeight;
+          orbitWords.forEach(word => {
+            const baseAngle = Number(word.dataset.angle);
+            const angle = baseAngle + time * (reducedMotion ? 0 : .12);
+            word.style.left = `${orbitWidth / 2 + Math.cos(angle) * orbitWidth * .43}px`;
+            word.style.top = `${orbitHeight / 2 + Math.sin(angle) * orbitHeight * .43}px`;
+          });
+        }
+
+        ctx.save();
+        ctx.translate(cx, vortexCy);
+        ctx.globalCompositeOperation = "lighter";
+        for (let layer = 0; layer < 5; layer++) {
+          ctx.beginPath();
+          const rx = w * (.24 + layer * .045);
+          const ry = h * (.055 + layer * .012);
+          for (let a = 0; a <= Math.PI * 2; a += .08) {
+            const twist = time * (.7 + layer * .08) + layer * .9;
+            const x = Math.cos(a + twist) * rx;
+            const y = Math.sin(a + twist) * ry * (1 + .12 * Math.sin(time + layer));
+            if (a === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = `rgba(${210 + layer * 7}, ${118 + layer * 12}, 255, ${.18 - layer * .018})`;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        for (let i = 0; i < vortexParticles.length; i++) {
+          const p = vortexParticles[i];
+          p.angle += p.speed * (reducedMotion ? .2 : 1);
+          const spiral = p.radius * (.6 + p.layer * .1);
+          const rx = w * (.16 + spiral * .18);
+          const ry = h * (.035 + spiral * .045);
+          const x = cx + Math.cos(p.angle + time * .35) * rx;
+          const y = vortexCy + Math.sin(p.angle + time * .35) * ry;
+          const alpha = .35 + .45 * (1 - p.radius * .35);
+          if (i % 11 === 0) {
+            ctx.fillStyle = `rgba(255,220,255,${alpha})`;
+            ctx.font = `${mobile ? 8 : 10}px Georgia`;
+            ctx.fillText(p.char, x, y);
+          } else {
+            ctx.fillStyle = `rgba(196,132,255,${alpha})`;
+            ctx.fillRect(x, y, 1 + p.layer * .25, 1 + p.layer * .25);
+          }
+        }
+
+        ctx.globalCompositeOperation = "lighter";
+        for (let i = 0; i < heartParticles.length; i++) {
+          const p = heartParticles[i];
+          if (!particleDissolve) {
+            const shimmer = Math.sin(time * 2.4 + p.phase);
+            const pulseX = cx + (p.bx - cx) * beat;
+            const pulseY = heartCy + (p.by - heartCy) * beat;
+            p.x += (pulseX - p.x) * .12;
+            p.y += (pulseY - p.y) * .12;
+            p.y += reducedMotion ? 0 : Math.sin(time * 1.4 + p.phase) * .018;
+            ctx.globalAlpha = .58 + (shimmer + 1) * .19;
+          } else {
+            p.vx += (cx - p.x) * .003;
+            p.vy += (vortexCy - p.y) * .003;
+            p.vx *= .965;
+            p.vy *= .965;
+            p.x += p.vx + Math.sin(time * 5 + p.phase) * 1.2;
+            p.y += p.vy + Math.cos(time * 4 + p.phase) * .8;
+            ctx.globalAlpha = Math.max(.05, 1 - (now - dissolveStart) / 1500);
+          }
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * (particleDissolve ? 1.15 : (1 + p.depth * .08)), 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.globalCompositeOperation = "lighter";
+        for (let i = 0; i < fallingParticles.length; i++) {
+          const p = fallingParticles[i];
+          p.y += particleDissolve ? p.speed * 2 : p.speed;
+          p.x += Math.sin(time * 1.5 + p.phase) * .08;
+          if (p.y > vortexCy + h * .11) {
+            p.y = heartCy - h * .12;
+            p.x = cx + (Math.random() - .5) * w * .45;
+          }
+          ctx.globalAlpha = .25 + Math.sin(time * 2 + p.phase) * .12;
+          ctx.fillStyle = i % 3 ? "#df9cff" : "#fff1ff";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = "source-over";
+        particleAnimation = requestAnimationFrame(draw);
+      }
+
+      particleAnimation = requestAnimationFrame(draw);
+      canvas.removeEventListener("click", activateParticleHeart);
+      canvas.addEventListener("click", activateParticleHeart);
+
+      function activateParticleHeart() {
+        if (particleDissolve) return;
+        particleDissolve = true;
+        dissolveStart = performance.now();
+        document.getElementById("loveOrbit").classList.add("converge");
+        const hint = document.querySelector(".particle-hint");
+        if (hint) hint.style.opacity = "0";
+        heartParticles.forEach(p => {
+          const dx = p.bx - cx;
+          const dy = p.by - heartCy;
+          const angle = Math.atan2(dy, dx) + Math.random() * .8;
+          p.vx = -Math.cos(angle) * (1.5 + Math.random() * 3);
+          p.vy = -Math.sin(angle) * (1.5 + Math.random() * 3);
+        });
+        setTimeout(() => {
+          cancelAnimationFrame(particleAnimation);
+          showScene("letterScene");
+          setTimeout(() => document.getElementById("letterCard").classList.add("open"), 100);
+        }, reducedMotion ? 120 : 1450);
+      }
+    }
+
+    document.getElementById("toChoice").addEventListener("click", () => {
+      showScene("choiceScene");
+    });
+
+    function keepNoButtonInside() {
+      const noButton = document.getElementById("noButton");
+      const yesButton = document.getElementById("yesButton");
+      const choiceCard = document.querySelector(".choice-card");
+      const cardRect = choiceCard.getBoundingClientRect();
+      const yesRect = yesButton.getBoundingClientRect();
+      const noRect = noButton.getBoundingClientRect();
+      const margin = 10;
+      let x = margin + Math.random() * Math.max(1, cardRect.width - noRect.width - margin * 2);
+      let y = margin + Math.random() * Math.max(1, cardRect.height - noRect.height - margin * 2);
+      let left = cardRect.left + x;
+      let top = cardRect.top + y;
+
+      // Tránh che nút "Tha lỗi" và vùng tiêu đề.
+      if (left < yesRect.right && left + noRect.width > yesRect.left &&
+          top < yesRect.bottom && top + noRect.height > yesRect.top) {
+        top = Math.min(window.innerHeight - noRect.height - margin, yesRect.bottom + 18);
+      }
+
+      left = Math.max(margin, Math.min(window.innerWidth - noRect.width - margin, left));
+      top = Math.max(margin, Math.min(window.innerHeight - noRect.height - margin, top));
+
+      noButton.style.position = "fixed";
+      noButton.style.left = `${left}px`;
+      noButton.style.top = `${top}px`;
+      noMoves++;
+    }
+
+    const noButton = document.getElementById("noButton");
+    noButton.addEventListener("mouseenter", keepNoButtonInside);
+    noButton.addEventListener("touchstart", event => {
+      event.preventDefault();
+      keepNoButtonInside();
+    }, { passive: false });
+    noButton.addEventListener("click", keepNoButtonInside);
+
+    document.getElementById("yesButton").addEventListener("click", showFinal);
+
+    function showFinal() {
+      showScene("finalScene");
+      launchSparks();
+      startDecor();
+
+      const messenger = document.getElementById("messengerButton");
+      if (FACEBOOK_LINK.trim()) {
+        messenger.href = FACEBOOK_LINK.trim();
+        messenger.target = "_blank";
+        messenger.rel = "noopener noreferrer";
+        messenger.classList.remove("disabled");
+        messenger.removeAttribute("role");
+      }
+    }
+
+    function launchSparks() {
+      if (reducedMotion) return;
+      const decor = document.getElementById("decor");
+      for (let i = 0; i < 28; i++) {
+        const spark = document.createElement("span");
+        spark.className = "spark";
+        spark.textContent = ["✨", "💗", "🎉"][i % 3];
+        spark.style.left = `${45 + (Math.random() - .5) * 25}%`;
+        spark.style.top = `${45 + (Math.random() - .5) * 25}%`;
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 70 + Math.random() * 180;
+        spark.style.setProperty("--sx", `${Math.cos(angle) * distance}px`);
+        spark.style.setProperty("--sy", `${Math.sin(angle) * distance}px`);
+        spark.style.animationDuration = `${1.2 + Math.random() * 1.2}s`;
+        decor.appendChild(spark);
+        setTimeout(() => spark.remove(), 2600);
+      }
+    }
+
+    function startDecor() {
+      if (reducedMotion) return;
+      const decor = document.getElementById("decor");
+
+      setInterval(() => {
+        if (decor.childElementCount > 18) return;
+        const heart = document.createElement("span");
+        heart.className = "floating-heart";
+        heart.textContent = Math.random() > .5 ? "❤️" : "💗";
+        heart.style.left = `${Math.random() * 100}%`;
+        heart.style.fontSize = `${14 + Math.random() * 18}px`;
+        heart.style.animationDuration = `${4 + Math.random() * 3}s`;
+        decor.appendChild(heart);
+        setTimeout(() => heart.remove(), 7000);
+      }, 800);
+
+      setInterval(() => {
+        if (decor.childElementCount > 18) return;
+        const petal = document.createElement("span");
+        petal.className = "petal";
+        petal.textContent = "🌸";
+        petal.style.left = `${Math.random() * 100}%`;
+        petal.style.fontSize = `${12 + Math.random() * 14}px`;
+        petal.style.animationDuration = `${5 + Math.random() * 4}s`;
+        decor.appendChild(petal);
+        setTimeout(() => petal.remove(), 9000);
+      }, 650);
+    }
+
+    createApologyWindows();
+  </script>
+</body>
+</html>
